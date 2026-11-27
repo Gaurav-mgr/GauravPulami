@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import portrait from "./assets/gaurav.png";
-import aboutportrait from "./assets/about.png";
+import aboutportrait from "./assets/colorbgabout.png";
 import penImg from "./assets/fountain-pen.svg";
 import logo from "./assets/Logo.svg";
 import {
@@ -265,10 +265,10 @@ function absTop(el) {
 function goTo(id) {
   const hs = document.getElementById("about-skills");
   if (hs && (id === "about" || id === "skills")) {
+    // Scroll offsets are published by AboutSkills: where About is at rest, and where the Skills card is fully open.
     const top = absTop(hs) - 64;
-    const travel = hs.offsetHeight - hs.firstElementChild.offsetHeight;
     gsap.to(window, {
-      scrollTo: { y: id === "about" ? top : top + travel, autoKill: true },
+      scrollTo: { y: top + Number(hs.dataset[id] || 0), autoKill: true },
       duration: 1.1,
       ease: "power3.inOut",
     });
@@ -674,7 +674,6 @@ function Marquee() {
   );
 }
 
-const PANEL_SCALE = { transform: "scale(var(--k, 1))" };
 
 const TECH_LOGOS = toAssets(
   import.meta.glob("./assets/tech/*.{png,jpg,jpeg,webp,avif,gif,svg}", { eager: true, query: "?url", import: "default" })
@@ -802,7 +801,7 @@ function TechOrbit() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
       {TECH.map((t, i) => (
-        <div key={t.name} ref={(el) => (els.current[i] = el)} className="absolute" style={{ marginLeft: -34, marginTop: -34 }}>
+        <div key={t.name} data-orbit ref={(el) => (els.current[i] = el)} className="absolute" style={{ marginLeft: -34, marginTop: -34 }}>
           <TechTile t={t} i={i} />
         </div>
       ))}
@@ -811,9 +810,9 @@ function TechOrbit() {
 }
 
 const ABOUT_ITEMS = [
-  { name: "watch", anchor: "head", pos: { left: "12%", top: -66 }, w: 86, ratio: "1 / 1", tilt: 0, d: 5.5 },
-  { name: "headphones", anchor: "head", pos: { left: "74%", top: 20 }, w: 136, ratio: "1 / 1", tilt: 14, d: 6.5 },
-  { name: "sunglasses", anchor: "foot", pos: { left: "26%", top: 80 }, w: 115, ratio: "1 / 1", tilt: -38, d: 6 },
+  { name: "watch", anchor: "head", pos: { left: "20%", top: 60 }, w: 86, ratio: "1 / 1", tilt: 0, d: 5.5 },
+  { name: "headphones", anchor: "head", pos: { left: "74%", top: -80 }, w: 136, ratio: "1 / 1", tilt: 14, d: 6.5 },
+  { name: "sunglasses", anchor: "foot", pos: { left: "20%", top: 70 }, w: 125, ratio: "1 / 1", tilt: -38, d: 6 },
 ];
 
 function AboutItem({ it, i, style }) {
@@ -843,71 +842,134 @@ const AboutItemGroup = ({ anchor }) => (
   </div>
 );
 
-function About({ panel = false }) {
-  const aboutRef = useRef(null);
-  useLayoutEffect(() => {
-    if (prefersReduced()) return undefined;
-    const ctx = gsap.context(() => {
-      const marks = gsap.utils.toArray("[data-mark-path]");
-      gsap.set(marks, { strokeDashoffset: 1 });
-      gsap.to(marks, {
-        strokeDashoffset: 0,
-        ease: "none",
-        stagger: 0.25,
-        scrollTrigger: { trigger: aboutRef.current, start: "top 85%", end: "top 64px", scrub: 0.5 },
-      });
-    }, aboutRef);
-    return () => ctx.revert();
-  }, []);
+/* About copy. Plain strings are normal text; { b } entries are underlined. */
+const ABOUT_COPY = [
+  [
+    "I am a third-year BCA student who genuinely loves diving into new challenges and exploring concepts that I've yet to understand. That very curiosity has driven me to build a strong technical foundation spanning",
+    { b: "Java, C#, PHP," },
+    "and modern full-stack frameworks like",
+    { b: "React, Laravel, and .NET," },
+    "paired with a sharp eye for UI/UX design using tools like",
+    { b: "Figma and the Adobe suite." },
+  ],
+  [
+    "When I'm not attached to the computer being a geek, I enjoy sketching, cycling, gaming, traveling, and exploring new tech trends. These hobbies not only keep me active but also fuel my creativity and problem-solving skills, which I bring into my development work.",
+  ],
+];
 
+/* Splits a paragraph into words so scrolling can brighten them one by one. */
+function DimWords({ parts }) {
+  return parts.map((part, pi) => {
+    const bold = typeof part !== "string";
+    const words = (bold ? part.b : part).split(" ");
+    const spans = words.map((word, wi) => (
+      <Fragment key={wi}>
+        <span data-dim-word className={bold ? "underline" : undefined}>
+          {word}
+          {bold && wi < words.length - 1 ? " " : ""}
+        </span>
+        {bold ? "" : " "}
+      </Fragment>
+    ));
+    return bold ? (
+      <Fragment key={pi}>
+        <strong className="text-inherit">{spans}</strong>{" "}
+      </Fragment>
+    ) : (
+      <Fragment key={pi}>{spans}</Fragment>
+    );
+  });
+}
+
+function AboutPortrait({ className }) {
   return (
-    <section
-      id="about"
-      ref={aboutRef}
-      className={panel ? "flex h-full w-1/2 shrink-0 items-center max-sm:relative" : "scroll-mt-16 overflow-x-clip py-24 sm:py-32"}
-    >
-      <div {...(panel ? { "data-fit": "" } : {})} className={panel ? "contents max-lg:flex max-lg:w-full max-lg:flex-col max-lg:items-center" : "contents"}>
-        <div className={`ml-[16%] flex w-full max-w-6xl px-5 sm:px-8 ${panel ? "justify-between" : "flex-col"}`} style={panel ? PANEL_SCALE : undefined}>
-          <div className="z-20 max-w-xl lg:col-span-1 ">
-            <div className="relative">
-              <SectionHeading eyebrow="01 / About" title="Who am I?" compact={panel} />
-              {panel && <AboutItemGroup anchor="head" />}
-            </div>
-            <div className="relative gap-12 w-[90%] text-justify max-lg:gap-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none -z-100 -top-15 absolute h-[42rem] w-[42rem] rounded-full bg-[#DDE3EB]/80 blur-[120px] "
-              />
-              <div className={`${panel ? "space-y-4 text-base" : "space-y-6 text-lg"} leading-relaxed text-[var(--fg)]`}>
-                <p data-reveal>
-                  I am a third-year BCA student who genuinely loves diving into new challenges and exploring concepts that I've yet to understand. That very curiosity has driven me to build a strong technical foundation spanning <strong className="text-[var(--fg)] underline">Java, C#, PHP,</strong> and modern full-stack frameworks like <strong className="text-[var(--fg)] underline">React, Laravel, and .NET</strong>, paired with a sharp eye for UI/UX design using tools like <strong className="text-[var(--fg)] underline">Figma and the Adobe suite.</strong>
-                </p>
-                <p data-reveal>
-                  When I'm not attached to the computer being a geek, I enjoy sketching, cycling, gaming, traveling, and exploring new tech trends. These hobbies not only keep me active but also fuel my creativity and problem-solving skills, which I bring into my development work.
-                </p>
-              </div>
-              {panel && <AboutItemGroup anchor="foot" />}
-            </div>
+    <div data-depth="12" className={className}>
+      <TechRings />
+      <img
+        data-hero-portrait
+        src={aboutportrait}
+        alt="Portrait of Gaurav Pulami"
+        width="1191"
+        height="1222"
+        className="h-full w-full  select-none"
+        style={{
+          WebkitMaskImage: "linear-gradient(to bottom, #000 56%, transparent 100%)",
+          maskImage: "linear-gradient(to bottom, #000 66%, transparent 100%)",
+        }}
+      />
+
+    </div>
+  );
+}
+
+/* Wide strip used by the scroll layout: giant title, then the copy, then the portrait. */
+function AboutTrack() {
+  return (
+    <section id="about" className="flex h-full shrink-0">
+      <div className="flex h-full shrink-0 items-center pl-[7cqw] pr-[10cqw]">
+        <h2
+          aria-label="Who Am I?"
+          className="whitespace-nowrap font-display font-bold leading-none tracking-[-0.05em] text-[color:var(--acc)]"
+          style={{ fontSize: "var(--title, 30vw)" }}
+        >
+          {Array.from("Who Am I?").map((ch, i) => (
+            <span key={i} data-dim-letter aria-hidden="true">
+              {ch}
+            </span>
+          ))}
+        </h2>
+      </div>
+
+      <div data-about-copy className="flex h-full w-[100cqw] shrink-0 items-center justify-center px-5 sm:px-8 lg:w-[45cqw] lg:justify-end lg:pr-4">
+        <div data-fit className="w-full max-w-xl">
+          <p className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
+            01 / About
+          </p>
+          <div
+            className="space-y-4 text-justify text-base leading-relaxed text-[color:var(--about-ink,var(--surf))] lg:text-lg"
+            style={{ transition: `color ${ABOUT_NIGHT.fade}s ease` }}
+          >
+            {ABOUT_COPY.map((parts, i) => (
+              <p key={i}>
+                <DimWords parts={parts} />
+              </p>
+            ))}
           </div>
         </div>
+      </div>
 
-        <div data-depth="12" data-about-portrait={panel ? "" : undefined} className={panel ? "absolute inset-x-200 z-100 flex w-[27%] h-fit item-end  justify-center max-lg:relative max-lg:inset-x-auto max-lg:mt-12 max-lg:w-[60%] max-lg:max-w-[22rem] max-sm:hidden" : "relative z-10 mx-auto mt-24 flex h-fit w-[66%] max-w-xs justify-center"}>
-          <TechRings />
-          <img
-            data-hero-portrait
-            src={aboutportrait}
-            alt="Portrait of Gaurav Pulami"
-            width="1191"
-            height="922"
-            className="h-full w-full  select-none"
-            style={{
-              WebkitMaskImage: "linear-gradient(to bottom, #000 56%, transparent 100%)",
-              maskImage: "linear-gradient(to bottom, #000 66%, transparent 100%)",
-            }}
-          />
-          <TechOrbit />
+      <div className="relative flex h-full w-[120cqw] shrink-0 items-center justify-center lg:w-[65cqw]">
+        <div className="relative w-[98%] max-w-[96rem] lg:w-[90%]">
+          <AboutItemGroup anchor="head" />
+          <AboutPortrait className="relative z-10 flex h-full w-full justify-center" />
+          <AboutItemGroup anchor="foot" />
         </div>
       </div>
+    </section>
+  );
+}
+
+/* Stacked layout (reduced motion or very short screens). */
+function About() {
+  const aboutRef = useRef(null);
+  return (
+    <section id="about" ref={aboutRef} className="scroll-mt-16 overflow-x-clip py-24 sm:py-32">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="z-20 max-w-xl">
+          <div className="relative">
+            <SectionHeading eyebrow="01 / About" title="Who Am I?" />
+          </div>
+          <div className="space-y-6 text-justify text-lg leading-relaxed text-[var(--surf)]">
+            {ABOUT_COPY.map((parts, i) => (
+              <p key={i} data-reveal>
+                <DimWords parts={parts} />
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+      <AboutPortrait className="relative z-10 mx-auto mt-24 flex h-fit w-[66%] max-w-xs justify-center" />
     </section>
   );
 }
@@ -1069,18 +1131,15 @@ function Skills({ panel = false }) {
   return (
     <section
       id="skills"
-      className={
-        panel
-          ? "gp-dark relative flex h-full w-1/2 shrink-0 items-center overflow-hidden"
-          : "gp-dark relative scroll-mt-16 overflow-hidden bg-[var(--bg)] py-24 sm:py-32"
-      }
+      className={panel ? "relative" : "relative scroll-mt-16 overflow-hidden py-24 sm:py-32"}
     >
-      <div {...(panel ? { "data-fit": "" } : {})} className="mx-auto w-full max-w-6xl px-5 sm:px-8" style={panel ? PANEL_SCALE : undefined}>
-        <SectionHeading eyebrow="02 / Skills" title="What do I bring to the table?" dark hs={panel} compact={panel}>
+      <div className={panel ? "w-full p-5 sm:p-8" : "mx-auto w-full max-w-6xl px-5 sm:px-8"}>
+        <SectionHeading eyebrow="02 / Skills" title="What do I bring to the table?" dark hs={panel} compact />
+        <p className="-mt-4 mb-8 max-w-xl text-base text-[color:var(--surf)]">
           Programming, Git, unit testing, debugging, API basics and documentation: the everyday skills of a Creative Developer.
-        </SectionHeading>
+        </p>
 
-        <div {...(panel ? { "data-hstagger": "" } : { "data-stagger": "" })} className="grid gap-6 sm:grid-cols-2">
+        <div {...(panel ? {} : { "data-stagger": "" })} className={`grid sm:grid-cols-2 ${panel ? "gap-4" : "gap-6"}`}>
           {SKILL_GROUPS.map((g) => (
             <SkillCard key={g.title} group={g} panel={panel} />
           ))}
@@ -1402,8 +1461,132 @@ function ProjectsGrid({ filter, setFilter, onOpen }) {
   );
 }
 
-const HSCROLL = { length: 2 };
+/* Scroll budget, as multiples of the stage height. */
+const ABOUT_SCROLL = {
+  read: 0.8, // About stays put while the last words brighten
+  toSkills: 1, // scroll length of the slide from About to Skills (1 = matches the distance moved)
+  hold: 0.6, // Skills stays in place before Projects
+  dim: 0.1, // starting opacity of the title and copy
+  slide: 0.7, // About slides sideways while the last words brighten
+};
+const ABOUT_THEME = { "--bg": "#DDE3EB", "--surf": "#5a2552", backgroundColor: "#DDE3EB" };
+/* Background while the About copy and portrait are on screen. */
+const ABOUT_NIGHT = {
+  bg: "#4a1b43", // purplish black
+  text: "#EDE6F2", // About copy colour on that background
+  fade: 0.6, // seconds to change colour
+  enterAt: 0.82, // turns dark this far through the title -> About slide (0 to 1)
+  leaveAt: 0.2, // turns light once this share of a screen has moved on towards Skills
+};
 const HS_QUERY = "(min-height: 420px)";
+
+/* Where each tech icon starts, as fractions of the screen [x, y]. Same order as TECH. */
+const STAR_SPOTS = [
+  [0.07, 0.15], [0.21, 0.24], [0.36, 0.1], [0.53, 0.19], [0.69, 0.08], [0.9, 0.21],
+  [0.92, 0.79], [0.74, 0.9], [0.55, 0.8], [0.33, 0.91], [0.1, 0.82],
+];
+const STARS = {
+  jitter: 0.035, // random nudge to each start position on every page load
+  swoop: 0.12, // how much the flight paths curve
+  tail: 78, // tail length while still, in px (it stretches while moving)
+  colors: ["#EAAA00", "#c98700", "#8a4f7d"],
+};
+
+/* Tapered streak with small four-point sparkles, pointing along (ux, uy). */
+function drawStarTail(g, x, y, ux, uy, length, alpha, time, seed) {
+  const from = 24; // start just under the icon
+  const to = from + length;
+  const nx = -uy;
+  const ny = ux;
+  const ex = x + ux * to;
+  const ey = y + uy * to;
+  const grad = g.createLinearGradient(x + ux * from, y + uy * from, ex, ey);
+  grad.addColorStop(0, "rgba(234,170,0,1)");
+  grad.addColorStop(0.55, "rgba(234,170,0,0.65)");
+  grad.addColorStop(1, "rgba(234,170,0,0)");
+  g.globalAlpha = alpha;
+  g.fillStyle = grad;
+  g.beginPath();
+  g.moveTo(x + ux * from + nx * 15, y + uy * from + ny * 15);
+  g.lineTo(ex, ey);
+  g.lineTo(x + ux * from - nx * 15, y + uy * from - ny * 15);
+  g.closePath();
+  g.fill();
+
+  for (let k = 0; k < 6; k++) {
+    const t = (k + 0.7) / 6;
+    const wave = Math.sin(seed * 7 + k * 2.4);
+    const d = from + length * t * 1.15;
+    const side = wave * (7 + t * 12);
+    const px = x + ux * d + nx * side;
+    const py = y + uy * d + ny * side;
+    const twinkle = 0.65 + 0.35 * Math.sin(time * 5 + seed * 3 + k * 1.7);
+    const r = (10 - t * 5) * twinkle;
+    g.globalAlpha = alpha * (1 - t * 0.55) * twinkle;
+    g.fillStyle = STARS.colors[(k + seed) % STARS.colors.length];
+    g.beginPath();
+    g.moveTo(px, py - r);
+    g.quadraticCurveTo(px, py, px + r, py);
+    g.quadraticCurveTo(px, py, px, py + r);
+    g.quadraticCurveTo(px, py, px - r, py);
+    g.quadraticCurveTo(px, py, px, py - r);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+}
+
+/* Background photos: put your images in src/assets/about-bg/ (used in file-name order, repeating if few). */
+const ABOUT_BG_FILES = toAssets(
+  import.meta.glob("./assets/about-bg/*.{png,jpg,jpeg,webp,avif,gif,svg}", { eager: true, query: "?url", import: "default" })
+).sort((a, b) => a.stem.localeCompare(b.stem, undefined, { numeric: true }));
+
+const ABOUT_BG_LOOK = { opacity: 0.38, mobileOpacity: 0.22 };
+
+/* at: when it is on screen (0 = title, 1 = end of the slide)
+   x, y: centre position as fractions of the screen at that moment; w: width as a share of screen width
+   speed: sideways movement compared with the text (lower = feels further away)
+   rise: how far it floats upward over the whole section, as a share of screen height */
+const ABOUT_BG = [
+  { label: "Sketching", at: 0, x: 0.17, y: 0.2, w: 0.2, speed: 0.45, rise: 0.35 },
+  { label: "Cycling", at: 0, x: 0.4, y: 0.7, w: 0.2, speed: 0.65, rise: 0.3 },
+  { label: "Gaming", at: 0.6, x: 0.80, y: 0.20, w: 0.12, speed: 0.35, rise: 0.7 },
+  { label: "Travel", at: 0.45, x: 0.45, y: 0.8, w: 0.17, speed: 0.55, rise: 0.15 },
+  { label: "Design", at: 1, x: 0.26, y: 0.1, w: 0.18, speed: 0.4, rise: 0.3 },
+  { label: "Code", at: 1, x: 0.35, y: 0.88, w: 0.16, speed: 0.6, rise: 0.4 },
+  { label: "Tech", at: 1, x: 0.88, y: 0.43, w: 0.19, speed: 0.5, rise: 0.95 },
+  { label: "Testing", at: 2, x: 0.68, y: 0.15, w: 0.16, speed: 0.45, rise: 0.2 },
+  { label: "Git", at: 2, x: 0.9, y: 0.65, w: 0.17, speed: 0.55, rise: 0.4 },
+  { label: "Teamwork", at: 2, x: 0.42, y: 0.95, w: 0.18, speed: 0.55, rise: 0.42 },
+];
+
+function AboutBackdrop() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {ABOUT_BG.map((b, i) => {
+        const file = ABOUT_BG_FILES.find((f) => slug(f.stem) === slug(b.label));
+        return (
+          <div
+            key={b.label}
+            data-bg-photo
+            className="absolute left-0 top-0 aspect-[3/2] overflow-hidden rounded-lg will-change-transform"
+            style={{ visibility: "hidden" }}
+          >
+            {file ? (
+              <img src={file.url} alt="" draggable="false" className="h-full w-full object-cover" />
+            ) : (
+              <div
+                className="grid h-full w-full place-items-center font-mono text-xs uppercase tracking-[0.2em] text-white"
+                style={{ background: PLACEHOLDER_BG[i % PLACEHOLDER_BG.length] }}
+              >
+                {b.label}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 function useHScrollMode() {
   const get = () =>
@@ -1423,6 +1606,8 @@ function AboutSkills() {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const trackRef = useRef(null);
+  const skyRef = useRef(null);
+  const cardRef = useRef(null);
   const barRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -1430,124 +1615,256 @@ function AboutSkills() {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const track = trackRef.current;
+    const card = cardRef.current;
+    let ctx = null;
+    let size = "";
 
-    const size = () => {
-      section.style.height = `${stage.offsetHeight + stage.clientWidth * HSCROLL.length}px`;
-      const phone = stage.clientWidth < 1024;
-      stage.style.setProperty("--k", phone ? "1" : String(Math.min(1, Math.max(0.6, stage.offsetHeight / 720))));
-      track.querySelectorAll("[data-fit]").forEach((el) => {
-        el.style.transform = "";
-        el.style.width = "";
-        el.style.flex = "";
-        el.style.transformOrigin = "";
-        if (!phone) return;
-        el.style.flex = "none";
-        const avail = stage.offsetHeight - 76 - (stage.clientWidth < 640 && el.querySelector("[data-reveal]") ? 190 : 0);
-        let k = 1;
-        for (; k > 0.45; k -= 0.025) {
-          el.style.width = `${stage.clientWidth / k}px`;
-          if (el.offsetHeight * k <= avail) break;
-        }
-        el.style.transformOrigin = "0 50%";
-        el.style.transform = `scale(${k.toFixed(3)})`;
-      });
+    const sky = skyRef.current;
+    const pen = sky.getContext("2d");
+    // Values the scroll timeline drives; frame() turns them into pixels.
+    const anim = { flight: 1 };
+    const geo = { W: 0, H: 0, end: 0, bgSpan: 1, phone: false, nightFrom: Infinity, nightTo: -Infinity };
+    const nudge = STAR_SPOTS.map(() => [(Math.random() - 0.5) * 2 * STARS.jitter, (Math.random() - 0.5) * 2 * STARS.jitter]);
+    const stars = STAR_SPOTS.map(() => ({ ox: 0, oy: 0, x: null, y: null, speed: 0 }));
+    let lastFlight = 0;
+    let heading = 1; // 1 flying out, -1 flying back
+    let timeline = null;
+    let night = false;
+
+    const setNight = (on) => {
+      if (on === night) return;
+      night = on;
+      stage.style.backgroundColor = on ? ABOUT_NIGHT.bg : "";
+      if (on) stage.style.setProperty("--about-ink", ABOUT_NIGHT.text);
+      else stage.style.removeProperty("--about-ink");
     };
-    size();
 
-    const ctx = gsap.context(() => {
-      const st = {
-        trigger: section,
-        start: "top top+=64",
-        end: "bottom bottom",
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-      };
-      const move = gsap.to(track, { xPercent: -50, ease: "none", scrollTrigger: st });
-      gsap.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: st });
+    const frame = () => {
+      const sr = stage.getBoundingClientRect();
+      if (sr.bottom < 0 || sr.top > window.innerHeight) return;
+      const tr = track.getBoundingClientRect();
+      const { W, H } = geo;
+      const now = performance.now() / 1000;
 
-      const portrait = track.querySelector("[data-about-portrait]");
-      if (portrait) {
-        gsap.fromTo(
-          portrait,
-          { xPercent: 25 },
-          {
-            xPercent: () => (portrait.offsetWidth ? -((portrait.offsetLeft + portrait.offsetWidth + 4) / portrait.offsetWidth) : 0),
-            ease: "none",
-            scrollTrigger: { ...st, end: () => "+=" + Math.round(stage.clientWidth * HSCROLL.length) },
-          }
-        );
+      // ---- dark only while the About copy and portrait are showing
+      const time = timeline?.time() ?? 0;
+      setNight(time >= geo.nightFrom && time <= geo.nightTo);
+
+      // ---- background photos drifting with the scroll
+      const trackX = tr.left - sr.left;
+      // measured against the About part only, so the photo positions don't depend on the Skills slide length
+      const progress = (timeline?.time() ?? 0) / geo.bgSpan;
+      stage.querySelectorAll("[data-bg-photo]").forEach((el, i) => {
+        const b = ABOUT_BG[i];
+        const bw = Math.max(b.w * W, geo.phone ? 150 : 180);
+        const atPx = b.at <= 1 ? b.at * geo.end : geo.end + (b.at - 1) * (geo.full - geo.end);
+        const x = b.x * W - bw / 2 + (trackX + atPx) * b.speed;
+        const y = b.y * H - bw / 3 - (progress - 0.5) * H * b.rise * 0.5;
+        const visible = x < W && x + bw > 0;
+        el.style.visibility = visible ? "visible" : "hidden";
+        if (!visible) return;
+        el.style.width = `${bw}px`;
+        el.style.opacity = String(geo.phone ? ABOUT_BG_LOOK.mobileOpacity : ABOUT_BG_LOOK.opacity);
+        el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      });
+
+      // ---- tech icons flying in as stars
+      const icons = track.querySelectorAll("[data-orbit]");
+      const rects = Array.from(icons, (el) => el.getBoundingClientRect());
+      const change = anim.flight - lastFlight;
+      if (Math.abs(change) > 0.0004) heading = Math.sign(change);
+      lastFlight = anim.flight;
+      pen.clearRect(0, 0, W, H);
+
+      icons.forEach((el, i) => {
+        const st = stars[i];
+        const r = rects[i];
+        // current resting spot on screen (without our offset)
+        const homeX = r.left + r.width / 2 - st.ox - sr.left;
+        const homeY = r.top + r.height / 2 - st.oy - sr.top;
+        // where that spot will be once the slide has finished
+        const goalX = homeX - (tr.left - sr.left) - geo.end;
+        const goalY = homeY;
+        let [fx, fy] = STAR_SPOTS[i % STAR_SPOTS.length];
+        // phones: keep waiting stars above and below the text
+        if (geo.phone) fy = fy < 0.5 ? fy * 0.3 : 1 - (1 - fy) * 0.35;
+        const startX = (fx + nudge[i][0]) * W;
+        const startY = (fy + (geo.phone ? 0 : nudge[i][1])) * H;
+
+        const delay = ((i * 5) % 11) * 0.018;
+        const t = clamp01((anim.flight - delay) / (1 - 0.2));
+        if (t >= 1) {
+          el.style.translate = el.style.scale = "";
+          st.ox = st.oy = 0;
+          st.x = null;
+          return;
+        }
+        const bend = (i % 2 ? 1 : -1) * STARS.swoop;
+        const path = (v) => {
+          const e = sceneEase(v);
+          const arc = Math.sin(Math.PI * e) * bend;
+          return [lerp(startX, goalX, e) - (goalY - startY) * arc, lerp(startY, goalY, e) + (goalX - startX) * arc];
+        };
+        let [x, y] = path(t);
+        const idle = 1 - clamp01(t * 8); // gentle float before take-off
+        x += Math.sin(now * 1.1 + i * 2) * 5 * idle;
+        y += Math.cos(now * 1.4 + i) * 6 * idle;
+
+        st.ox = x - homeX;
+        st.oy = y - homeY;
+        el.style.translate = `${st.ox.toFixed(1)}px ${st.oy.toFixed(1)}px`;
+        el.style.scale = geo.phone ? String(lerp(0.7, 1, t)) : "";
+
+        const moved = st.x === null ? 0 : Math.hypot(x - st.x, y - st.y);
+        st.speed += (Math.min(moved, 40) - st.speed) * 0.15;
+        st.x = x;
+        st.y = y;
+
+        // the tail trails behind the direction of travel
+        const a = path(Math.max(0, Math.min(t, 0.98)));
+        const b = path(Math.max(0, Math.min(t, 0.98)) + 0.02);
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        const ux = (-(b[0] - a[0]) / len) * heading;
+        const uy = (-(b[1] - a[1]) / len) * heading;
+        const fade = 1 - clamp01((t - 0.75) / 0.25);
+        const length = (STARS.tail + Math.min(st.speed * 5, 110)) * (geo.phone ? 0.75 : 1);
+        drawStarTail(pen, x, y, ux, uy, length, fade, now, i);
+      });
+
+    };
+
+    // Shrink an element (by widening, then scaling) until it fits the given box.
+    const fit = (el, maxW, maxH) => {
+      let k = 1;
+      for (; k > 0.4; k -= 0.025) {
+        el.style.width = `${Math.min(maxW / k, 1152)}px`;
+        if (el.offsetHeight * k <= maxH) break;
       }
-      gsap.fromTo(stage, { backgroundPositionX: "0%" }, { backgroundPositionX: "100%", ease: "none", scrollTrigger: st });
+      return k;
+    };
 
-      const sk = track.querySelector("#skills");
-      const trig = {
-        trigger: sk,
-        containerAnimation: move,
-        start: "left 70%",
-        toggleActions: "play none none none",
-      };
-      gsap.from(sk.querySelectorAll(".gp-word"), {
-        yPercent: 115,
-        duration: 0.9,
-        stagger: 0.06,
-        ease: "power4.out",
-        scrollTrigger: trig,
-      });
-      gsap.from(sk.querySelectorAll("[data-hreveal]"), {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: trig,
-      });
-      gsap.from(sk.querySelectorAll("[data-hstagger] > *"), {
-        y: 60,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: trig,
-      });
-    }, section);
+    const build = () => {
+      ctx?.revert();
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      size = `${W}x${H}`;
+      stage.style.setProperty("--title", `${Math.min(W * 0.35, H * 0.56)}px`);
 
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { size(); ScrollTrigger.refresh(); }) : null;
+      const copy = track.querySelector("[data-about-copy]");
+      const text = copy.querySelector("[data-fit]");
+      text.style.transform = "";
+      const textK = Math.min(1, (H - 110) / text.offsetHeight);
+      text.style.transform = textK < 1 ? `scale(${textK.toFixed(3)})` : "";
+
+      const skillsScreen = track.querySelector("[data-skills-screen]");
+      card.style.transform = "";
+      const cardK = fit(card, W - 24, H - 72);
+      card.style.transform = `scale(${cardK.toFixed(3)})`;
+
+      const end = Math.max(track.scrollWidth - W, 0); // last position (Skills)
+      const aboutEnd = Math.max(skillsScreen.offsetLeft - W, 0); // end of About (copy + portrait)
+      const rest = Math.min(copy.offsetLeft, aboutEnd); // where the copy is in view
+      const slide = rest * ABOUT_SCROLL.slide;
+      const read = H * ABOUT_SCROLL.read;
+      const toSkills = (end - rest) * ABOUT_SCROLL.toSkills;
+      const skillsAt = slide + read + toSkills;
+      const total = skillsAt + H * ABOUT_SCROLL.hold;
+
+      const phone = W < 1024;
+      const bgSpan = slide + read + (aboutEnd - rest) + H * 1.1;
+      Object.assign(geo, { W, H, end: aboutEnd, full: end, bgSpan, phone });
+      const leaveShare = (aboutEnd - rest + W * ABOUT_NIGHT.leaveAt) / Math.max(end - rest, 1);
+      geo.nightFrom = slide * ABOUT_NIGHT.enterAt;
+      geo.nightTo = slide + read + toSkills * Math.min(leaveShare, 1);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sky.width = Math.round(W * dpr);
+      sky.height = Math.round(H * dpr);
+      pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      section.style.height = `${H + total}px`;
+      section.dataset.about = String(Math.round(slide + read));
+      section.dataset.skills = String(Math.round(skillsAt));
+
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: section, start: "top top+=64", end: "bottom bottom", scrub: 0.6 },
+        });
+        const words = track.querySelectorAll("[data-dim-word]");
+        const wordsFrom = slide * 0.7;
+        const wordsSpan = slide + read * 0.85 - wordsFrom;
+
+        // 1. slide sideways
+        tl.fromTo(track, { x: 0 }, { x: -rest, duration: slide }, 0);
+        // 2. title, then copy, brighten with the scroll
+        tl.fromTo(words, { opacity: ABOUT_SCROLL.dim }, { opacity: 1, duration: wordsSpan * 0.12, stagger: (wordsSpan * 0.88) / words.length }, wordsFrom);
+        timeline = tl;
+
+        // 3. once the copy is bright, keep sliding sideways to Skills
+        tl.to(track, { x: -end, duration: toSkills }, slide + read);
+        tl.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, duration: total }, 0);
+      }, section);
+    };
+
+    build();
+    gsap.ticker.add(frame);
+    document.fonts?.ready.then(() => {
+      if (!ctx) return;
+      build();
+      ScrollTrigger.refresh();
+    });
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+          if (`${stage.clientWidth}x${stage.clientHeight}` === size) return;
+          build();
+          ScrollTrigger.refresh();
+        })
+        : null;
     ro?.observe(stage);
 
     return () => {
+      gsap.ticker.remove(frame);
+      setNight(false);
+      track.querySelectorAll("[data-orbit]").forEach((el) => (el.style.translate = el.style.scale = ""));
       ro?.disconnect();
-      ctx.revert();
+      ctx?.revert();
+      ctx = null;
       section.style.height = "";
     };
   }, [on]);
 
   if (!on) {
     return (
-      <>
+      <div className="gp-dark" style={ABOUT_THEME}>
         <About />
         <Skills />
-      </>
+      </div>
     );
   }
 
   return (
-    <section ref={sectionRef} id="about-skills" className="relative">
+    <section ref={sectionRef} id="about-skills" className="gp-dark relative" style={ABOUT_THEME}>
       <div
         ref={stageRef}
         className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden"
-        style={{
-          backgroundColor: "#DDE3EB",
-          backgroundImage: "linear-gradient(to right, var(--line) 1px, transparent 1px)",
-          backgroundSize: "12.5% 100%",
-        }}
+        style={{ containerType: "inline-size", transition: `background-color ${ABOUT_NIGHT.fade}s ease` }}
       >
-        <div ref={trackRef} className="flex h-full w-[200%] will-change-transform">
-          <About panel />
-          <Skills panel />
+        {/* One horizontal strip: title, About, portrait, then Skills */}
+        <div className="absolute inset-0">
+          <AboutBackdrop />
+          <canvas ref={skyRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+          <div ref={trackRef} className="flex h-full w-max will-change-transform">
+            <AboutTrack />
+            <div data-skills-screen className="flex h-full w-[100cqw] shrink-0 items-center justify-center overflow-hidden pb-6">
+              <div ref={cardRef} className="shrink-0">
+                <Skills panel />
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-5 pb-4 sm:px-8">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-5 pb-2 sm:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="mb-1 flex justify-between font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[color:var(--acc-t)]">
               <span>01 About</span>
@@ -1946,7 +2263,9 @@ const DESIGN = {
   lead: 70,
   intro: 0.2,
   aspect: 0.76,
-  gap: 0.04,
+  gap: 0.08,
+  slices: 16, // vertical strips per card; more = smoother bend
+  curve: 0.52, // cylinder radius as a share of stage width; smaller = stronger wrap
 };
 
 const DESIGN_ITEMS = DESIGN_FILES.length
@@ -1979,6 +2298,7 @@ function DesignsStage() {
   const penRef = useRef(null);
   const titleRef = useRef(null);
   const endRef = useRef(null);
+  const rowRef = useRef(null);
   const cardEls = useRef([]);
   const N = DESIGN_ITEMS.length;
 
@@ -1991,11 +2311,18 @@ function DesignsStage() {
       const r = stage.getBoundingClientRect();
       s.W = r.width;
       s.H = r.height;
-      const dh = s.W < 640 ? Math.min((s.W * 0.62) / DESIGN.aspect, s.H * 0.52) : Math.min(Math.max(s.H * 0.52, 220), 460);
-      stage.style.setProperty("--dw", `${dh * DESIGN.aspect}px`);
-      stage.style.setProperty("--dh", `${dh}px`);
+      const dh = Math.min(s.H * 0.37, s.W * 0.52, 380);
       s.dh = dh;
       s.dw = dh * DESIGN.aspect;
+      // The camera sits on the cylinder's axis, so cards grow toward both edges.
+      s.R = Math.max(s.W * DESIGN.curve, s.dw * 1.4);
+      s.cy = Math.max(s.H * 0.36, dh * 0.7 + 16);
+      stage.style.setProperty("--dw", `${s.dw}px`);
+      stage.style.setProperty("--dh", `${dh}px`);
+      stage.style.setProperty("--sw", `${s.dw / DESIGN.slices}px`);
+      stage.style.setProperty("--cy", `${s.cy}px`);
+      stage.style.setProperty("--R", `${s.R}px`);
+      stage.style.setProperty("--copy", `${s.cy + dh / 2 + Math.max(s.H * 0.09, 36)}px`);
       gsap.set(titleRef.current, { x: 0, y: 0, scale: 1 });
       const hr = titleRef.current.getBoundingClientRect();
       const e = endRef.current.getBoundingClientRect();
@@ -2030,22 +2357,34 @@ function DesignsStage() {
 
       const prog = clamp01((p - DESIGN.intro) / (0.94 - DESIGN.intro));
       const arrive = sceneOut(clamp01((p - DESIGN.intro * 0.7) / (DESIGN.intro * 0.3)));
-      const gap = s.dw * DESIGN.gap;
-      const left = s.title ? s.title.left : 40;
-      const total = N * s.dw + (N - 1) * gap;
-      const travel = Math.max(total - (W - 2 * left), s.dw);
-      const rowY = H * 0.3;
+      const { dw, R } = s;
+      const pitch = dw * (1 + DESIGN.gap);
+      // Index of the card at the centre. Starts and ends with cards on both sides.
+      const edge = N > 5 ? 2 : 0;
+      const centre = lerp(edge, N - 1 - edge, prog);
+      const sw = dw / DESIGN.slices;
+      const enter = (1 - arrive) * W * 0.5;
+      rowRef.current.style.opacity = String(arrive);
       for (let i = 0; i < N; i++) {
         const el = cardEls.current[i];
         if (!el) continue;
-        const x = left + i * (s.dw + gap) - prog * travel + (1 - arrive) * W * 0.5;
-        if (arrive <= 0.01 || x > W + 10 || x + s.dw < -10) {
+        const u = (i - centre) * pitch + enter; // distance along the curve
+        if (arrive <= 0.01 || (Math.abs(u) - dw / 2) / R > 1.1) {
           el.style.visibility = "hidden";
           continue;
         }
         el.style.visibility = "visible";
-        el.style.opacity = String(arrive);
-        el.style.transform = `translate(${x.toFixed(1)}px,${rowY.toFixed(1)}px)`;
+        const strips = el.children;
+        for (let k = 0; k < strips.length; k++) {
+          const a = (u - dw / 2 + (k + 0.5) * sw) / R;
+          const strip = strips[k];
+          if (Math.abs(a) > 1.15) {
+            strip.style.visibility = "hidden";
+            continue;
+          }
+          strip.style.visibility = "inherit";
+          strip.style.transform = `translate3d(${(R * Math.sin(a)).toFixed(2)}px,0,${(R * (1 - Math.cos(a))).toFixed(2)}px) rotateY(${(-a).toFixed(4)}rad)`;
+        }
       }
       renderPen();
     };
@@ -2145,34 +2484,65 @@ function DesignsStage() {
         className="pointer-events-none fixed left-0 top-0 z-[26] select-none"
         style={{ width: PEN.w, height: PEN.h, maxWidth: "none", visibility: "hidden", filter: "drop-shadow(0 18px 22px rgba(58,15,52,0.3))" }}
       />
-      <div ref={stageRef} className="sticky top-16 z-10 h-[calc(100svh-4rem)] overflow-hidden">
-        <div className="pointer-events-none relative z-20 mx-auto max-w-6xl px-5 pt-6 sm:px-8">
-          <p data-intro className="mb-4 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
+      <div
+        ref={stageRef}
+        className="sticky top-16 z-10 h-[calc(100svh-4rem)] overflow-hidden"
+      >
+
+        <div
+          ref={rowRef}
+          className="pointer-events-none absolute inset-0"
+          style={{ perspective: "var(--R)", perspectiveOrigin: "50% var(--cy)", opacity: 0 }}
+        >
+          {DESIGN_ITEMS.map((d, i) => (
+            <figure
+              key={d.url || d.stem}
+              ref={(el) => (cardEls.current[i] = el)}
+              role="img"
+              aria-label={String(d.stem).replace(/[-_]+/g, " ")}
+              className="absolute left-1/2 m-0 h-0 w-0"
+              style={{ top: "var(--cy)", transformStyle: "preserve-3d", visibility: "hidden" }}
+            >
+              {Array.from({ length: DESIGN.slices }, (_, k) => (
+                <div
+                  key={k}
+                  className="absolute overflow-hidden"
+                  style={{
+                    left: "calc(var(--sw) / -2)",
+                    top: "calc(var(--dh) / -2)",
+                    width: "calc(var(--sw) + 2px)", // overlap hides seams
+                    height: "var(--dh)",
+                  }}
+                >
+                  <div
+                    className="absolute top-0 h-full"
+                    style={{ left: `calc(var(--sw) * ${-k})`, width: "var(--dw)" }}
+                  >
+                    <DesignFace d={d} i={i} alt={false} />
+                  </div>
+                </div>
+              ))}
+            </figure>
+          ))}
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 z-20 px-5 text-center" style={{ top: "var(--copy)" }}>
+          <p data-intro className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
             04 / UI &amp; Designs
           </p>
-          <h2 ref={titleRef} className="font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+          <h2 ref={titleRef} className="mx-auto w-fit whitespace-nowrap font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
             <Words parts={["UI & Designs"]} />
             <span ref={endRef} aria-hidden="true" className="inline-block h-[0.1em] w-0 align-baseline" />
           </h2>
+          <div data-intro>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-[color:var(--mut2)] sm:text-lg">
+              UX friendly, creative and modern.
+            </p>
+            <a href={PROFILE.designPortfolio} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-4 inline-flex items-center gap-1 font-semibold text-[color:var(--fg)] transition-colors duration-300 hover:text-[color:var(--acc)]">
+              Portfolio <ArrowUpRight />
+            </a>
+          </div>
         </div>
-
-        {DESIGN_ITEMS.map((d, i) => (
-          <figure
-            key={d.url || d.stem}
-            ref={(el) => (cardEls.current[i] = el)}
-            className="pointer-events-none absolute left-0 top-0 m-0 will-change-transform"
-            style={{ width: "var(--dw)", visibility: "hidden" }}
-          >
-            <div className="overflow-hidden rounded-lg bg-[var(--surf)]" style={{ height: "var(--dh)" }}>
-              <DesignFace d={d} i={i} alt />
-            </div>
-            <figcaption className="mt-3 truncate font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--fg)]">
-              {String(d.stem).replace(/[-_]+/g, " ")}
-            </figcaption>
-          </figure>
-        ))}
-
-        <a href={PROFILE.designPortfolio} target="_blank" rel="noopener noreferrer" className="absolute bottom-10 inset-x-0 text-[var(--fg)] flex justify-center font-semibold hover:text-[var(--acc)] transition:color duration-[0.3s] ">Portfolio <ArrowUpRight /></a>
       </div>
     </section>
   );
@@ -2217,7 +2587,7 @@ function Experience() {
                 <span className="absolute -left-[3.75rem] top-0 grid h-10 w-10 place-items-center rounded-full border border-[var(--line2)] bg-[var(--bg)] text-[color:var(--acc)] sm:-left-[4.75rem]">
                   <Icon className="h-5 w-5" />
                 </span>
-                <div className="rounded-2xl border border-[var(--line)] bg-[var(--surf)] p-6 sm:p-8">
+                <div className="rounded-2xl border border-[var(--line)] bg-[var(--surf)] p-6 sm:p-8 hover:shadow-[0_14px_20px_-14px_rgba(58,15,52,0.3)] transition-shadow hover:border-b-[2px] hover:border-b-[var(--acc)]">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-xl font-medium sm:text-2xl">{item.title}</h3>
                     {item.period && <span className="font-mono text-xs">{item.period}</span>}
@@ -2559,7 +2929,7 @@ export default function Portfolio() {
         const hs = document.getElementById("about-skills");
         if (hs && (id === "about" || id === "skills")) {
           const top = absTop(hs);
-          const mid = top - 64 + (hs.offsetHeight - hs.firstElementChild.offsetHeight) / 2;
+          const mid = top - 64 + (Number(hs.dataset.about || 0) + Number(hs.dataset.skills || 0)) / 2;
           if (id === "about") return edge === "start" ? top - vh * 0.45 : mid;
           return edge === "start" ? mid : top + hs.offsetHeight - vh * 0.45;
         }
