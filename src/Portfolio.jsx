@@ -910,7 +910,7 @@ function AboutTrack() {
         <h2
           aria-label="Who Am I?"
           className="whitespace-nowrap font-display font-bold leading-none tracking-[-0.05em] text-[color:var(--acc)]"
-          style={{ fontSize: "var(--title, 30vw)" }}
+          style={{ fontSize: "var(--title, 30vw)", textShadow: "8px 8px 20px rgba(58, 15, 52, 0.35)" }}
         >
           {Array.from("Who Am I?").map((ch, i) => (
             <span key={i} data-dim-letter aria-hidden="true">
