@@ -920,7 +920,7 @@ function AboutTrack() {
         </h2>
       </div>
 
-      <div data-about-copy className="flex h-full w-[100cqw] shrink-0 items-center justify-center px-5 sm:px-8 lg:w-[80cqw] lg:justify-end lg:pr-4">
+      <div data-about-copy className="flex h-full w-[100cqw] shrink-0 items-center justify-center px-5 sm:px-8 lg:w-[48cqw] lg:justify-end lg:pr-4">
         <div data-fit className="w-full max-w-xl">
           <p className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
@@ -939,8 +939,8 @@ function AboutTrack() {
         </div>
       </div>
 
-      <div className="relative flex lg:right-30 h-full w-[120cqw] shrink-0 items-center justify-center lg:w-[65cqw]">
-        <div className="relative w-[98%] max-w-[96rem] lg:w-[90%]">
+      <div className="relative flex h-full w-[120cqw] shrink-0 items-center justify-center lg:w-[52cqw]">
+        <div className="relative w-[98%] max-w-[96rem] lg:w-[112%] lg:shrink-0">
           <AboutItemGroup anchor="head" />
           <AboutPortrait className="relative z-10 flex h-full w-full justify-center" />
           <AboutItemGroup anchor="foot" />
@@ -1940,12 +1940,8 @@ function AboutSkills() {
       const fullEnd = Math.max(track.scrollWidth - W, 0); // right edge of the strip
       let rest = Math.min(copy.offsetLeft, fullEnd); // where the copy is in view
       let end = fullEnd;
-      if (window.matchMedia("(min-width: 1024px)").matches) {
-        // Wide screens: copy and portrait share one view, so make a single slide that ends there.
-        // Go as far towards the portrait as possible while keeping the text 32px from the left edge.
-        const inset = text.getBoundingClientRect().left - copy.getBoundingClientRect().left;
-        rest = end = Math.min(fullEnd, Math.max(rest, copy.offsetLeft + inset - 32));
-      }
+      // Wide screens: one slide that stops with both panels in view (their lg widths add up to 100cqw).
+      if (window.matchMedia("(min-width: 1024px)").matches) rest = end = copy.offsetLeft;
       const slide = rest * ABOUT_SCROLL.slide;
       const read = H * ABOUT_SCROLL.read;
       const pan = end - rest; // narrow screens only: slide from the copy to the portrait
@@ -1980,7 +1976,7 @@ function AboutSkills() {
 
         // 3. finish on the portrait; after this the page scrolls vertically again
         if (pan > 1) tl.to(track, { x: -end, duration: pan }, slide + read);
-        tl.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, duration: total }, 0);
+        if (barRef.current) tl.fromTo(barRef.current, { scaleX: 0 }, { scaleX: 1, duration: total }, 0);
       }, section);
     };
 
