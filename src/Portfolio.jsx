@@ -810,9 +810,9 @@ function TechOrbit() {
 }
 
 const ABOUT_ITEMS = [
-  { name: "watch", anchor: "head", pos: { left: "20%", top: 60 }, w: 86, ratio: "1 / 1", tilt: 0, d: 5.5 },
-  { name: "headphones", anchor: "head", pos: { left: "74%", top: -80 }, w: 136, ratio: "1 / 1", tilt: 14, d: 6.5 },
-  { name: "sunglasses", anchor: "foot", pos: { left: "20%", top: 70 }, w: 125, ratio: "1 / 1", tilt: -38, d: 6 },
+  { name: "watch", anchor: "head", pos: { left: "30%", top: -60 }, w: 86, ratio: "1 / 1", tilt: 0, d: 5.5 },
+  { name: "headphones", anchor: "head", pos: { left: "75%", top: 0 }, w: 136, ratio: "1 / 1", tilt: 14, d: 6.5 },
+  { name: "sunglasses", anchor: "foot", pos: { left: "40%", top: 70 }, w: 170, ratio: "1 / 1", tilt: -18, d: 6 },
 ];
 
 function AboutItem({ it, i, style }) {
