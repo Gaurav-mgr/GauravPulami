@@ -5,7 +5,7 @@ export const ABOUT_BG_FILES = toAssets(
   import.meta.glob("../../assets/about-bg/*.{png,jpg,jpeg,webp,avif,gif,svg}", { eager: true, query: "?url", import: "default" })
 ).sort((a, b) => a.stem.localeCompare(b.stem, undefined, { numeric: true }));
 
-export const ABOUT_BG_LOOK = { opacity: 0.38, mobileOpacity: 0.22 };
+export const ABOUT_BG_LOOK = { opacity: 0.28, mobileOpacity: 0.22 };
 
 /* at: when it is on screen (0 = title, 1 = end of the slide)
    x, y: centre position as fractions of the screen at that moment; w: width as a share of screen width

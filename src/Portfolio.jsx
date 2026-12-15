@@ -36,9 +36,9 @@ export default function Portfolio() {
       <main className="mainsection relative z-10">
         <Hero />
         <Marquee />
-        <AboutSkills />
         <Projects />
         <Designs />
+        <AboutSkills />
         <Experience />
         <Contact />
       </main>

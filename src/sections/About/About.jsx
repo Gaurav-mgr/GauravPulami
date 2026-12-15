@@ -2,6 +2,7 @@ import { SectionHeading } from "../../components/ui/SectionHeading";
 import { ABOUT_COPY } from "./aboutConfig";
 import { DimWords } from "./DimWords";
 import { AboutPortrait } from "./AboutPortrait";
+import AboutNote from "./aboutNote";
 
 /* Stacked layout (reduced motion or very short screens). */
 export function About() {
@@ -21,7 +22,8 @@ export function About() {
           </div>
         </div>
       </div>
-      <AboutPortrait className="relative z-10 mx-auto mt-24 flex h-fit w-[66%] max-w-xs justify-center" />
+      {/* <AboutNote /> */}
+      <AboutPortrait className="relative z-10 mx-auto mt-24 flex h-fit bg-red-200 w-[66%] max-w-xs justify-center" />
     </section>
   );
 }

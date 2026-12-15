@@ -18,20 +18,8 @@ export function Hero() {
       <h1 className="sr-only">Gaurav Pulami, Creative Developer & Designer</h1>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div
-          data-hero-fade
-          className="flex items-center gap-4 pt-8 font-mono text-[10px] uppercase tracking-[0.25em] sm:text-xs"
-        >
-          <span className="leading-relaxed">
-            Creative Developer
-            <br />
-            &amp; Designer
-          </span>
-          <span className="h-px flex-1 bg-[var(--tint)]" />
-          <span>{year}</span>
-        </div>
 
-        <div className="relative flex justify mt-6 h-[470px] sm:h-[600px] lg:h-[740px]">
+        <div className="relative flex justify mt-10 h-[470px] sm:h-[600px] lg:h-[740px]">
           <svg
             data-depth="-14"
             data-hero-title
@@ -84,11 +72,11 @@ export function Hero() {
         </div>
 
         <div className="relative z-20 grid gap-10 pb-12 pt-2 lg:-mt-52 lg:grid-cols-2 lg:items-end">
-          <div className="max-w-sm">
+          <div className="max-w-sm ">
             <p data-hero-fade className="font-display leading-[1.02] ">
               <span className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">Creative</span>
               <br />
-              <span className="text-3xl font-medium tracking-[-0.035em] sm:text-4xl">Developer & Designer</span>
+              <span className="text-3xl font-medium tracking-[-0.035em] sm:text-4xl ">Developer & Designer</span>
             </p>
             <p data-hero-fade className="mt-5 text-sm leading-relaxed text-[color:var(--mut)]">
               BCA student and creative developer & designer building full-stack applications with clean code, solid docs, and clean UI design while presenting them beautifully.

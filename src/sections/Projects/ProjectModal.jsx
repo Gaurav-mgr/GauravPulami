@@ -62,7 +62,8 @@ export function ProjectModal({ p, onClose }) {
         aria-modal="true"
         aria-label={p.title}
         data-lenis-prevent
-        className="relative flex max-h-[92svh] w-full max-w-3xl flex-col overflow-y-auto overscroll-contain rounded-3xl border border-[var(--line2)] bg-[var(--surf)] p-5 text-[color:var(--fg)] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] sm:p-7"
+        className="relative flex max-h-[92svh] w-full max-w-3xl flex-col overflow-y-auto overscroll-contain rounded-3xl border border-white bg-[var(--surf)]/80 p-5 text-[color:var(--fg)] shadow-xl sm:p-7
+        backdrop-blur-lg px-4 py-2 rounded-xl shadow-black/10"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>

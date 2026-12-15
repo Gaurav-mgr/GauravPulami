@@ -16,7 +16,7 @@ function TechRings() {
       aria-hidden="true"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-visible text-[var(--fg)]"
+      className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-visible text-[var(--acc)]"
     >
       {RINGS.radii.map((r, k) => (
         <path
@@ -26,7 +26,7 @@ function TechRings() {
           stroke="currentColor"
           strokeWidth="1"
           vectorEffect="non-scaling-stroke"
-          opacity={0.24 - k * 0.05}
+          opacity={0.24 - k * 0.5}
         />
       ))}
     </svg>

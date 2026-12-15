@@ -112,7 +112,7 @@ export function Contact() {
                     type="text"
                     value={form.name}
                     onChange={update("name")}
-                    placeholder="Ram Thapa"
+                    placeholder="e.g. Ram Thapa"
                     className={fieldClass(errors.name)}
                   />
                   {errors.name && <p className="mt-1.5 text-xs font-medium text-red-400">{errors.name}</p>}
@@ -126,7 +126,7 @@ export function Contact() {
                     type="email"
                     value={form.email}
                     onChange={update("email")}
-                    placeholder="ram1243@gmail.com"
+                    placeholder="e.g. ram1243@gmail.com"
                     className={fieldClass(errors.email)}
                   />
                   {errors.email && <p className="mt-1.5 text-xs font-medium text-red-400">{errors.email}</p>}

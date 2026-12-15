@@ -299,12 +299,12 @@ export function ArcStage({ filter, setFilter, onOpen }) {
         <article
           key={p.title}
           ref={(el) => (cardEls.current[i] = el)}
-          className="invisible absolute left-0 top-0 h-[234px] w-[260px] will-change-transform"
+          className=" absolute left-0 top-0 h-[234px] w-[260px] will-change-transform "
         >
           <ProjectFace
             p={p}
             onOpen={() => onOpen(i)}
-            className="h-full shadow-[0_24px_40px_-24px_rgba(58,15,52,0.5)] transition-transform duration-300 hover:scale-[1.06]"
+            className="h-full shadow-[0_24px_40px_-24px_rgba(58,15,52,0.5)] bg-[var(--surf)]/10 backdrop-blur-sm  transition-transform duration-300 hover:scale-[1.06]"
           />
         </article>
       ))}
