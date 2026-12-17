@@ -10,7 +10,7 @@ export function usePageAnimations(rootRef, setActive) {
     const root = rootRef.current;
     if (!root) return undefined;
     const q = (sel) => gsap.utils.toArray(sel, root);
-    const hero = root.querySelector("#top");
+
 
     let onLoaded = null;
     const ctx = gsap.context(() => {
@@ -64,6 +64,7 @@ export function usePageAnimations(rootRef, setActive) {
 
         gsap.to(q("[data-marquee]"), { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
 
+        const hero = root.querySelector("#top");
         const depthEls = q("[data-depth]");
         const onMove = (e) => {
           const r = hero.getBoundingClientRect();
@@ -138,17 +139,17 @@ export function usePageAnimations(rootRef, setActive) {
         return () => hero.removeEventListener("mousemove", onMove);
       });
 
-      gsap.to(hero, {
-        filter: "blur(12px)",
-        willChange: "filter",
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#projects",
-          start: "top bottom",
-          end: "top top",
-          scrub: true,
-        },
-      });
+      // gsap.to(hero, {
+      //   filter: "blur(12px)",
+      //   willChange: "filter",
+      //   ease: "none",
+      //   scrollTrigger: {
+      //     trigger: "#projects",
+      //     start: "top bottom",
+      //     end: "top top",
+      //     scrub: true,
+      //   },
+      // });
 
     }, root);
 

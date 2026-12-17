@@ -64,7 +64,7 @@ export function Skills() {
     <section ref={rootRef} id="skills" className="relative scroll-mt-16 overflow-hidden pb-28 pt-20 sm:pb-36 sm:pt-24">
       <SkillsBackdrop />
 
-      <div className="relative px-4">
+      <div className="relative px-4 ">
         <h2
           ref={titleRef}
           aria-label="What do I bring to the table?"
@@ -87,7 +87,7 @@ export function Skills() {
         </p>
 
         {/* zig-zag cards joined by lines */}
-        <div ref={listRef} className="relative mx-auto mt-20 max-w-[52rem] sm:mt-28">
+        <div ref={listRef} className="relative mx-auto mt-20 max-w-[52rem] sm:mt-28 ">
           <SkillLinks boxRef={listRef} />
           <ul className="relative flex flex-col">
             {SKILL_GROUPS.map((g, i) => (

@@ -16,7 +16,15 @@ export function GlobalStyles() {
         @keyframes gp-glow { 0%,100% { opacity: 0.12; } 50% { opacity: 1; } }
         .gp-fly { position: absolute; border-radius: 9999px; background: #FFE27A; box-shadow: 0 0 6px 2px rgba(255,214,90,0.85), 0 0 16px 5px rgba(234,170,0,0.45); animation: gp-fly var(--fd,20s) ease-in-out var(--fl,0s) infinite, gp-glow var(--gd,3s) ease-in-out var(--fl,0s) infinite; }
         @media (prefers-reduced-motion: reduce) { .gp-bob { animation: none; } .gp-flies { display: none; } }
+        .overlap {
+        background: #DDE3EB;
+      background-image: linear-gradient(rgba(12, 12, 14, 0.842) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(12, 12, 14, 0.083) 1px, transparent 1px);
+      background-size: 16% ;
+      color: var(--color-ink);
+}
       `}</style>
+
 
     </>
   );

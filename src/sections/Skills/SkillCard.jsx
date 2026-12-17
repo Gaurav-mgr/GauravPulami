@@ -134,8 +134,8 @@ export function SkillCard({ group, index }) {
       onPointerEnter={enter}
       onPointerMove={move}
       onPointerLeave={leave}
-      className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--line2)] text-[color:var(--fg)] shadow-[0_24px_40px_-28px_rgba(58,15,52,0.55)] transition-colors "
-      style={{ backgroundColor: "color-mix(in srgb, var(--bg), transparent)" }}
+      className="relative flex h-full flex-col overflow-hidden bg-white/5 backdrop-blur-xs rounded-2xl border border-[var(--line2)] text-[color:var(--fg)] shadow-[0_24px_40px_-28px_rgba(58,15,52,0.55)] transition-colors "
+    // style={{ backgroundColor: "color-mix(in srgb, var(--bg), transparent" }}
     >
       {/* header bar */}
       <div className="flex items-center gap-2.5 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--mut)_30%,transparent)] px-4 py-3">

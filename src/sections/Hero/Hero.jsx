@@ -15,7 +15,7 @@ const HERO_BTN_LINE =
 export function Hero() {
 
   return (
-    <section id="top" className="sticky top-0 z-0 overflow-hidden bg-[var(--bg)] pt-16 text-[color:var(--fg)]">
+    <section id="top" className=" z-0 overflow-hidden bg-[var(--bg)] pt-16 text-[color:var(--fg)]">
       <HeroItemGroup anchor="head" />
       <HeroItemGroup anchor="foot" />
       <h1 className="sr-only">Gaurav Pulami, Creative Developer & Designer</h1>
