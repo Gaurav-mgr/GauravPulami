@@ -7,7 +7,7 @@ import "lenis/dist/lenis.css";
 
 export let lenis = null; // smooth page scroll, created in Portfolio
 
-const SMOOTH_SCROLL = { lerp: 0.06 }; // lower = smoother and slower; higher = snappier
+const SMOOTH_SCROLL = { lerp: 0.07 }; // lower = smoother and slower; higher = snappier
 
 const navEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 

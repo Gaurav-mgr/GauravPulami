@@ -103,6 +103,7 @@ export function AboutSkills() {
       const textK = Math.min(1, (H - 110) / text.offsetHeight);
       text.style.transform = textK < 1 ? `scale(${textK.toFixed(3)})` : "";
 
+      const phone = W < 1024;
       const fullEnd = Math.max(track.scrollWidth - W, 0); // right edge of the strip
       let rest = Math.min(copy.offsetLeft, fullEnd); // where the copy is in view
       let end = fullEnd;
@@ -110,10 +111,9 @@ export function AboutSkills() {
       if (window.matchMedia("(min-width: 1024px)").matches) rest = end = copy.offsetLeft;
       const slide = rest * ABOUT_SCROLL.slide;
       const read = H * ABOUT_SCROLL.read;
-      const pan = end - rest; // narrow screens only: slide from the copy to the portrait
+      const pan = phone ? 0 : end - rest; // the mobile portrait overlaps the copy
       const total = slide + read + pan + H * ABOUT_SCROLL.hold;
 
-      const phone = W < 1024;
       const bgSpan = slide + read + pan + H * 1.1;
       Object.assign(geo, { W, H, end, bgSpan, phone });
       geo.nightFrom = slide * ABOUT_NIGHT.enterAt;
@@ -124,7 +124,7 @@ export function AboutSkills() {
       ctx = gsap.context(() => {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: { trigger: section, start: "top top+=64", end: "bottom bottom", scrub: 3 },
+          scrollTrigger: { trigger: section, start: "top top+=64", end: "bottom bottom", scrub: 2 },
         });
         const words = track.querySelectorAll("[data-dim-word]");
         const wordsFrom = slide * 0.7;

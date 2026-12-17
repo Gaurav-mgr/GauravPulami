@@ -259,7 +259,7 @@ export function ArcStage({ filter, setFilter, onOpen }) {
           data-intro
           className="mb-4 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]"
         >
-          03 / Projects
+          01 / Projects
         </p>
         <h2 ref={titleRef} className="font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
           <Words parts={[" What have I done so far?"]} />

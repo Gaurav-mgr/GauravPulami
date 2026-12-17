@@ -35,12 +35,14 @@ export default function Portfolio() {
 
       <main className="mainsection relative z-10">
         <Hero />
-        <Marquee />
-        <Projects />
-        <Designs />
-        <AboutSkills />
-        <Experience />
-        <Contact />
+        <div className="overlap relative z-20">
+          <Projects />
+          <Designs />
+          <AboutSkills />
+          <Marquee />
+          <Experience />
+          <Contact />
+        </div>
       </main>
 
       <Footer />

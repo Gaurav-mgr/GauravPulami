@@ -89,7 +89,7 @@ export function Loader() {
             </p>
           ))}
         </div>
-        <div data-l-in className="flex items-end leading-none text-[var(--acc)]">
+        <div data-l-in className="flex items-end leading-none text-[var(--mut)]">
           <span
             data-l-num
             className="font-display text-[34vw] font-medium tracking-[-0.06em] tabular-nums sm:text-[18vw]"

@@ -80,7 +80,7 @@ export function Skills() {
 
         <p data-reveal className="mt-8 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--surf)]">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
-          02 / Skills
+          04 / Skills
         </p>
         <p data-reveal className="mx-auto mt-5 max-w-xl text-center text-base text-[color:var(--surf)]">
           Development, Git, unit testing, debugging, API basics and documentation: the everyday skills of a Creative Developer.

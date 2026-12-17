@@ -3,5 +3,12 @@
 html,
 body {
   margin: 0;
+}
+
+.overlap {
   background: #DDE3EB;
+  background-image: linear-gradient(rgba(12, 12, 14, 0.842) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(12, 12, 14, 0.083) 1px, transparent 1px);
+  background-size: 192px;
+  color: var(--color-ink);
 }

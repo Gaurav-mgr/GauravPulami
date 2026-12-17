@@ -1,6 +1,5 @@
 import { ABOUT_NIGHT, ABOUT_COPY } from "./aboutConfig";
 import { DimWords } from "./DimWords";
-import { AboutItemGroup } from "./AboutItems";
 import { AboutPortrait } from "./AboutPortrait";
 import AboutNote from "./aboutNote";
 
@@ -26,10 +25,10 @@ export function AboutTrack() {
         <div data-fit className="realative w-full max-w-xl">
           <p className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
-            01 / About
+            03 / About
           </p>
           <div
-            className="absolute top-1/4 right-1/6 z-90 w-[10%] space-y-4 text-justify text-base leading-relaxed text-[color:var(--about-ink,var(--surf))] border border-white lg:text-lg bg-white/10 shadow-xl p-5 rounded-xl -rotate-10 backdrop-blur-lg"
+            className="relative z-10 w-full -rotate-3 space-y-4 rounded-xl border border-white bg-white/10 p-5 text-justify text-base leading-relaxed text-[color:var(--about-ink,var(--surf))] shadow-xl backdrop-blur-lg lg:absolute lg:top-1/4 lg:right-1/6 lg:z-90 lg:w-[10%] lg:-rotate-10 lg:text-lg"
             style={{ transition: `color ${ABOUT_NIGHT.fade}s ease` }}
           >
             {ABOUT_COPY.map((parts, i) => (
@@ -42,11 +41,9 @@ export function AboutTrack() {
         </div>
       </div>
 
-      <div className="relative flex h-full w-[120cqw] shrink-0 items-center justify-center lg:w-[52cqw]">
+      <div className="relative hidden h-full w-[120cqw] shrink-0 -translate-x-[100cqw] items-center justify-center lg:flex lg:w-[52cqw] lg:translate-x-0">
         <div className="relative w-[98%] max-w-[96rem] lg:w-[112%] lg:shrink-0">
-
           <AboutPortrait className="relative z-10 flex h-full w-full justify-center" />
-          <AboutItemGroup anchor="foot" />
         </div>
       </div>
     </section>

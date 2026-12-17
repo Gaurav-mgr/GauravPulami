@@ -88,7 +88,7 @@ export function DesignsStage() {
       const { dw, R } = s;
       const pitch = dw * (1 + DESIGN.gap);
       // Index of the card at the centre. Starts and ends with cards on both sides.
-      const edge = N > 5 ? 2 : 0;
+      const edge = N > 5 && s.W >= 600 ? 2 : 0;
       const centre = lerp(edge, N - 1 - edge, prog);
       const sw = dw / DESIGN.slices;
       const enter = (1 - arrive) * W * 0.5;
@@ -256,7 +256,7 @@ export function DesignsStage() {
 
         <div className="pointer-events-none absolute inset-x-0 z-20 px-5 text-center" style={{ top: "var(--copy)" }}>
           <p data-intro className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
-            04 / UI &amp; Designs
+            02 / UI &amp; Designs
           </p>
           <h2 ref={titleRef} className="mx-auto w-fit whitespace-nowrap font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
             <Words parts={["UI & Designs"]} />

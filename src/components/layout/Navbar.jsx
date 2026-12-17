@@ -8,7 +8,7 @@ import logo from "../../assets/Logo.svg";
 import { GitHubIcon, LinkedInIcon } from "../ui/icons";
 
 /* Desktop menu with one highlight that slides between links */
-const NAV_SLIDE = "0.55s cubic-bezier(0.65, 0, 0.35, 1)"; // slide time and easing
+const NAV_SLIDE = "0.65s cubic-bezier(0.65, 0, 0.35, 1)"; // slide time and easing
 
 function NavLinks({ active, onNav }) {
   const boxRef = useRef(null);

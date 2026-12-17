@@ -3,6 +3,8 @@ import portrait from "../../assets/gaurav.png";
 import { goTo } from "../../lib/scroll";
 import { PROFILE, NAV } from "../../data/profile";
 import { GitHubIcon, LinkedInIcon } from "../../components/ui/icons";
+import { HeroItemGroup } from "./HeroItems";
+
 
 const HERO_BTN_FILL =
   "inline-flex items-center gap-2 rounded-full bg-[var(--fg)] px-6 py-3 text-sm font-medium text-[color:var(--bg)] transition hover:bg-[var(--acc)] hover:text-[#3A0F34] duration-[0.5s]";
@@ -14,7 +16,9 @@ export function Hero() {
   const year = new Date().getFullYear();
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[var(--bg)] pt-16 text-[color:var(--fg)]">
+    <section id="top" className="sticky top-0 z-0 overflow-hidden bg-[var(--bg)] pt-16 text-[color:var(--fg)]">
+      <HeroItemGroup anchor="head" />
+      <HeroItemGroup anchor="foot" />
       <h1 className="sr-only">Gaurav Pulami, Creative Developer & Designer</h1>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -25,7 +29,7 @@ export function Hero() {
             data-hero-title
             viewBox="0 0 1000 420"
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 block w-full select-none "
+            className="absolute inset-x-0 top-0 hidden w-full select-none sm:block"
           >
             <text
               x="0"
@@ -55,6 +59,31 @@ export function Hero() {
             </text>
           </svg>
 
+          <span
+            data-depth="-14"
+            data-hero-title
+            aria-hidden="true"
+            className="absolute left-0 top-0 z-0 rotate-180 select-none font-display text-[6.5rem] font-semibold leading-none tracking-[-0.04em] text-[color:var(--acc)] [writing-mode:vertical-rl] sm:hidden"
+            style={{
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 49%)",
+              maskImage: "linear-gradient(to bottom, transparent 0%, #000 47%)",
+            }}
+          >
+            Gaurav
+          </span>
+          <span
+            data-depth="-14"
+            data-hero-title
+            aria-hidden="true"
+            className="absolute right-25 -top-[22%] z-0 rotate-270 select-none font-display text-[5.5rem] font-semibold leading-none tracking-[-0.04em] text-[color:var(--acc)] [writing-mode:vertical-rl] sm:hidden"
+            style={{
+              WebkitMaskImage: "linear-gradient(to top, transparent 0%, #000 40%)",
+              maskImage: "linear-gradient(to top, transparent 0%, #000 40%)",
+            }}
+          >
+            Pulami
+          </span>
+
           <div data-depth="12" className="absolute inset-x-0 bottom-0 z-10 flex h-full items-end justify-center">
             <img
               data-hero-portrait
@@ -71,8 +100,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative z-20 grid gap-10 pb-12 pt-2 lg:-mt-52 lg:grid-cols-2 lg:items-end">
-          <div className="max-w-sm ">
+        <div className="relative z-20 grid gap-10 pb-12 h-full pt-2 lg:-mt-30 lg:grid-cols-2 lg:items-end">
+          <div className="max-w-sm">
             <p data-hero-fade className="font-display leading-[1.02] ">
               <span className="text-4xl font-bold tracking-[-0.035em] sm:text-5xl">Creative</span>
               <br />
@@ -138,7 +167,7 @@ export function Hero() {
           </div>
         </div>
 
-        <nav
+        {/* <nav
           data-reveal
           aria-label="Table of contents"
           className="relative z-20 mb-20 grid gap-8 rounded-2xl border border-[var(--line)] bg-[color-mix(in_srgb,var(--surf)_60%,transparent)] p-6 sm:p-8 md:grid-cols-[0.7fr_1.3fr]"
@@ -171,7 +200,7 @@ export function Hero() {
               </li>
             ))}
           </ul>
-        </nav>
+        </nav> */}
       </div>
     </section>
   );
