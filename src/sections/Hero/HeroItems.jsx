@@ -38,6 +38,7 @@ function HeroItem({ it, i }) {
   const url = heroItemUrl(it.name);
   return (
     <div
+      data-hero-items
       className={`gp-bob pointer-events-none absolute ${it.cls}`}
       style={{ translate: "-50% -50%", rotate: `${it.tilt}deg`, "--d": `${it.d}s`, "--dl": `${-i * 1.3}s` }}
     >

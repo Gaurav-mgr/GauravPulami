@@ -13,7 +13,6 @@ const HERO_BTN_LINE =
   "inline-flex items-center gap-2 rounded-full border border-[var(--line2)] px-6 py-3 text-sm font-medium text-[color:var(--fg)] transition hover:border-[var(--line3)]";
 
 export function Hero() {
-  const year = new Date().getFullYear();
 
   return (
     <section id="top" className="sticky top-0 z-0 overflow-hidden bg-[var(--bg)] pt-16 text-[color:var(--fg)]">

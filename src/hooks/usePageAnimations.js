@@ -45,6 +45,7 @@ export function usePageAnimations(rootRef, setActive) {
           .timeline({ paused: !window.__gpLoaded, defaults: { ease: "power4.out" } })
           .from(q("[data-nav]"), { y: -90, duration: 0.8 })
           .from(q("[data-hero-title]"), { yPercent: 18, opacity: 0, filter: "blur(22px)", duration: 1.4 }, "-=0.4")
+          .from(q("[data-hero-items]"), { opacity: 0, filter: "blur(22px)", duration: 1.4 }, "-=0.4")
           .from(
             q("[data-hero-portrait]"),
             { y: 80, opacity: 0, scale: 1.04, duration: 1.3, ease: "power3.out" },
