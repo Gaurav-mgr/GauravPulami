@@ -18,16 +18,9 @@ export function Words({ parts }) {
   });
 }
 
-export function SectionHeading({ eyebrow, title, children }) {
+export function SectionHeading({ title, children }) {
   return (
     <div className="mb-14 max-w-3xl">
-      <p
-        data-reveal
-        className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--acc)]"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
-        {eyebrow}
-      </p>
       <h2
         data-split
         className="font-display text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-[color:var(--acc)] sm:text-6xl"

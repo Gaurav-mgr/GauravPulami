@@ -66,7 +66,7 @@ export function Contact() {
       <Fireflies />
       <WaterRipple />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="06 / Contact" title="Let's work together.">
+        <SectionHeading eyebrow="" title="Let's work together.">
           <span className="text-[var(--mut)]">Looking for a creative and passionate Developer ? Send a message and I&apos;ll get back to you.</span>
         </SectionHeading>
 
