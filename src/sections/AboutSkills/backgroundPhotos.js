@@ -1,16 +1,12 @@
 import { toAssets } from "../../lib/assets";
 
-/* Background photos: put your images in src/assets/about-bg/ (used in file-name order, repeating if few). */
+/* About section background photos */
 export const ABOUT_BG_FILES = toAssets(
   import.meta.glob("../../assets/about-bg/*.{png,jpg,jpeg,webp,avif,gif,svg}", { eager: true, query: "?url", import: "default" })
 ).sort((a, b) => a.stem.localeCompare(b.stem, undefined, { numeric: true }));
 
 export const ABOUT_BG_LOOK = { opacity: 0.28, mobileOpacity: 0.22 };
 
-/* at: when it is on screen (0 = title, 1 = end of the slide)
-   x, y: centre position as fractions of the screen at that moment; w: width as a share of screen width
-   speed: sideways movement compared with the text (lower = feels further away)
-   rise: how far it floats upward over the whole section, as a share of screen height */
 export const ABOUT_BG = [
   { label: "Sketching", at: 0, x: 0.17, y: 0.2, w: 0.2, speed: 0.45, rise: 0.35 },
   { label: "Cycling", at: 0, x: 0.4, y: 0.7, w: 0.2, speed: 0.65, rise: 0.3 },

@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 
-/* Splits a paragraph into words so scrolling can brighten them one by one. */
 export function DimWords({ parts }) {
   return parts.map((part, pi) => {
     const bold = typeof part !== "string";

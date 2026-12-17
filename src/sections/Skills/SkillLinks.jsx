@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 
-/* Optional card pictures: src/assets/skill-cards/, named after the card
-   (development, testing-debugging, git-apis, ui-design). */
 export const SKILL_LINKS = { a: "#EAAA00", b: "#b0679b" }; // connector line / dot colours
 
 /* Curved lines behind the cards. "a" chains each card to the next; "b" joins cards on the same side. */

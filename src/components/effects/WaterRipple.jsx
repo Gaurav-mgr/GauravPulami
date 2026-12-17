@@ -4,18 +4,17 @@ import { prefersReduced } from "../../lib/utils";
 
 /* ---------- water ripples behind the Contact section ---------- */
 const RIPPLE = {
-  cell: 4, // simulation detail (px); bigger = softer and lighter on the computer
-  radius: 3, // size of the disturbance under the cursor (in cells)
-  strength: 2.2, // push from cursor movement
-  splash: 7, // push from a click
-  damping: 0.965, // 0.9-0.99: higher = ripples travel further and last longer
-  shine: 0.2, // visibility of the ripples
-  maxAlpha: 0.32, // strongest highlight or shadow (0-1)
-  light: [221, 190, 235], // crest colour
-  dark: [12, 0, 10], // trough colour
+  cell: 4,
+  radius: 3,
+  strength: 2.2,
+  splash: 7,
+  damping: 0.965,
+  shine: 0.2,
+  maxAlpha: 0.32,
+  light: [221, 190, 235],
+  dark: [12, 0, 10],
 };
 
-/* Place inside a "relative" section. Anything marked data-no-ripple stays clean. */
 export function WaterRipple() {
   const canvasRef = useRef(null);
 
@@ -115,7 +114,7 @@ export function WaterRipple() {
       spare = Math.min(spare + deltaTime, 50);
       let peak = 1;
       while (spare >= 1000 / 60) {
-        peak = step(); // same wave speed on 60Hz and 120Hz screens
+        peak = step();
         spare -= 1000 / 60;
       }
       draw();

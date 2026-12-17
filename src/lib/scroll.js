@@ -5,16 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { absTop, prefersReduced } from "./utils";
 import "lenis/dist/lenis.css";
 
-export let lenis = null; // smooth page scroll, created in Portfolio
+export let lenis = null;
 
-const SMOOTH_SCROLL = { lerp: 0.07 }; // lower = smoother and slower; higher = snappier
+const SMOOTH_SCROLL = { lerp: 0.07 };
 
 const navEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function goTo(id) {
   const hs = document.getElementById("about-skills");
   if (hs && id === "about") {
-    // AboutSkills publishes the scroll offset where the About copy is at rest.
     const top = absTop(hs) - 64;
     if (lenis) {
       lenis.scrollTo(top + Number(hs.dataset[id] || 0), { duration: 1.1, easing: navEase });
@@ -32,7 +31,6 @@ export function goTo(id) {
     return;
   }
   if (lenis) {
-    // a plain pixel position, so a section's scroll margin isn't counted twice
     const el = document.getElementById(id);
     if (el) lenis.scrollTo(el.getBoundingClientRect().top + window.scrollY - 70, { duration: 1.1, easing: navEase });
     return;
@@ -66,7 +64,6 @@ export function useSmoothScroll() {
     const raf = (time) => instance.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    // keep the page still while the loading screen is showing
     const resume = () => instance.start();
     if (!window.__gpLoaded) instance.stop();
     window.addEventListener("gp:loaded", resume);

@@ -4,7 +4,6 @@ import { DimWords } from "./DimWords";
 import { AboutPortrait } from "./AboutPortrait";
 import AboutNote from "./aboutNote";
 
-/* Stacked layout (reduced motion or very short screens). */
 export function About() {
   return (
     <section id="about" className="scroll-mt-16 overflow-x-clip py-24 sm:py-32">

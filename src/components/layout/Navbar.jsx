@@ -8,7 +8,7 @@ import logo from "../../assets/Logo.svg";
 import { GitHubIcon, LinkedInIcon } from "../ui/icons";
 
 /* Desktop menu with one highlight that slides between links */
-const NAV_SLIDE = "0.65s cubic-bezier(0.65, 0, 0.35, 1)"; // slide time and easing
+const NAV_SLIDE = "0.65s cubic-bezier(0.65, 0, 0.35, 1)";
 
 function NavLinks({ active, onNav }) {
   const boxRef = useRef(null);
@@ -21,7 +21,7 @@ function NavLinks({ active, onNav }) {
     const place = (animate) => {
       const link = box.querySelector(`a[data-nav-id="${active}"]`);
       if (!link || !link.offsetWidth) {
-        // no active section (hero): fade the highlight away
+        // no active section
         top.style.transition = animate ? "opacity 0.3s ease" : "none";
         top.style.opacity = "0";
         shown.current = false;
@@ -29,7 +29,7 @@ function NavLinks({ active, onNav }) {
       }
       const left = link.getBoundingClientRect().left - box.getBoundingClientRect().left;
       const right = box.getBoundingClientRect().width - left - link.getBoundingClientRect().width;
-      // slide only if the highlight is already showing; otherwise just fade in where it belongs
+      // slide only if the highlight is already showing, else just fade in where it belongs
       const slide = animate && shown.current && !prefersReduced();
       top.style.transition = !animate ? "none" : slide ? `clip-path ${NAV_SLIDE}, opacity 0.3s ease` : "opacity 0.3s ease";
       top.style.clipPath = `inset(0px ${right}px 0px ${left}px round 4px)`;
@@ -66,7 +66,7 @@ function NavLinks({ active, onNav }) {
         ))}
       </ul>
 
-      {/* highlighted copy of the menu; only the part inside the sliding window is visible */}
+      {/* highlighted copy of the menu*/}
       <div
         ref={topRef}
         aria-hidden="true"

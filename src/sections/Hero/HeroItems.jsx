@@ -15,10 +15,6 @@ const heroItemUrl = (name) => {
   return HERO_ITEM_URLS.find((a) => slug(a.stem) === want)?.url ?? null;
 };
 
-/* Each item's position and size per breakpoint.
-   Write the classes out in full (no string building), or Tailwind won't generate them.
-   Base = phones, sm = 640px+, lg = 1024px+, xl = 1280px+.
-   "head" tops are measured down from the top of the group; "foot" tops are measured from the bottom edge, so use negative values to pull the item up. */
 const HERO_ITEMS = [
   {
     name: "watch", anchor: "head", tilt: 0, d: 5.5, ratio: "1 / 1",

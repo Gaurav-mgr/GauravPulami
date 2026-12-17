@@ -1,4 +1,4 @@
-/* Fonts, theme colours, keyframes and the faint vertical background lines. */
+/* Fonts, theme colours, and keyframes. */
 export function GlobalStyles() {
   return (
     <>
@@ -18,14 +18,6 @@ export function GlobalStyles() {
         @media (prefers-reduced-motion: reduce) { .gp-bob { animation: none; } .gp-flies { display: none; } }
       `}</style>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage: "linear-gradient(to right, var(--line) 1px, transparent 1px)",
-          backgroundSize: "12.5% 100%",
-        }}
-      />
     </>
   );
 }

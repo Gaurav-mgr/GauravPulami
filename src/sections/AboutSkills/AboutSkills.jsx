@@ -9,12 +9,11 @@ import { Skills } from "../Skills/Skills";
 import { AboutBackdrop } from "./AboutBackdrop";
 import { AboutTrack } from "../About/AboutTrack";
 
-/* Scroll budget, as multiples of the stage height. */
 const ABOUT_SCROLL = {
-  read: 0.8, // About stays put while the last words brighten
-  hold: 0.2, // short pause on About + portrait before vertical scrolling resumes
-  dim: 0.1, // starting opacity of the title and copy
-  slide: 0.7, // About slides sideways while the last words brighten
+  read: 0.8,
+  hold: 0.2,
+  dim: 0.1,
+  slide: 0.7,
 };
 
 const ABOUT_THEME = { "--bg": "#DDE3EB", "--surf": "#5a2552" };
@@ -66,14 +65,11 @@ export function AboutSkills() {
       const tr = track.getBoundingClientRect();
       const { W, H } = geo;
 
-      // dark while the copy and portrait show; light again as the page scrolls down to Skills
       const time = timeline?.time() ?? 0;
       const scrolledAway = sr.top < 64 - geo.H * ABOUT_NIGHT.leaveAt;
       setNight(time >= geo.nightFrom && !scrolledAway);
 
-      // ---- background photos drifting with the scroll
       const trackX = tr.left - sr.left;
-      // measured against the About part only, so the photo positions don't depend on the Skills slide length
       const progress = (timeline?.time() ?? 0) / geo.bgSpan;
       stage.querySelectorAll("[data-bg-photo]").forEach((el, i) => {
         const b = ABOUT_STRIP_BG[i];
@@ -104,14 +100,14 @@ export function AboutSkills() {
       text.style.transform = textK < 1 ? `scale(${textK.toFixed(3)})` : "";
 
       const phone = W < 1024;
-      const fullEnd = Math.max(track.scrollWidth - W, 0); // right edge of the strip
-      let rest = Math.min(copy.offsetLeft, fullEnd); // where the copy is in view
+      const fullEnd = Math.max(track.scrollWidth - W, 0);
+      let rest = Math.min(copy.offsetLeft, fullEnd);
       let end = fullEnd;
       // Wide screens: one slide that stops with both panels in view (their lg widths add up to 100cqw).
       if (window.matchMedia("(min-width: 1024px)").matches) rest = end = copy.offsetLeft;
       const slide = rest * ABOUT_SCROLL.slide;
       const read = H * ABOUT_SCROLL.read;
-      const pan = phone ? 0 : end - rest; // the mobile portrait overlaps the copy
+      const pan = phone ? 0 : end - rest;
       const total = slide + read + pan + H * ABOUT_SCROLL.hold;
 
       const bgSpan = slide + read + pan + H * 1.1;
@@ -130,13 +126,13 @@ export function AboutSkills() {
         const wordsFrom = slide * 0.7;
         const wordsSpan = slide + read * 0.85 - wordsFrom;
 
-        // 1. slide sideways
+        // slide sideways
         tl.fromTo(track, { x: 0 }, { x: -rest, duration: slide }, 0);
-        // 2. title, then copy, brighten with the scroll
+        // title, then copy, brighten with the scroll
         tl.fromTo(words, { opacity: ABOUT_SCROLL.dim }, { opacity: 1, duration: wordsSpan * 0.12, stagger: (wordsSpan * 0.88) / words.length }, wordsFrom);
         timeline = tl;
 
-        // 3. finish on the portrait; after this the page scrolls vertically again
+        // finish on the portrait; after this the page scrolls vertically again
         if (pan > 1) tl.to(track, { x: -end, duration: pan }, slide + read);
       }, section);
     };
@@ -186,7 +182,6 @@ export function AboutSkills() {
           className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden"
           style={{ containerType: "inline-size", transition: `background-color ${ABOUT_NIGHT.fade}s ease` }}
         >
-          {/* One horizontal strip: title, About, then portrait */}
           <div className="absolute inset-0">
             <AboutBackdrop />
             <div ref={trackRef} className="flex h-full w-max will-change-transform">

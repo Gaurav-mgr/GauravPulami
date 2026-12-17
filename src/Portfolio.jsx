@@ -1,4 +1,4 @@
-import "./lib/gsap"; // registers the GSAP plugins; keep this first
+import "./lib/gsap";
 import { useRef, useState } from "react";
 import { useSmoothScroll } from "./lib/scroll";
 import { usePageAnimations } from "./hooks/usePageAnimations";

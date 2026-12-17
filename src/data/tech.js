@@ -1,3 +1,5 @@
+// disbanded from the project
+
 import { toAssets } from "../lib/assets";
 
 export const TECH_LOGOS = toAssets(

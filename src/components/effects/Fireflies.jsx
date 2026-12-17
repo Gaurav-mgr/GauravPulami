@@ -1,4 +1,5 @@
-/* Fireflies drifting around the Skills section (CSS-only motion; each one gets its own path, speed and glow rhythm) */
+/* Fireflies drifting around the Skills section */
+
 const FIREFLIES = Array.from({ length: 28 }, (_, i) => {
   const r = (n) => {
     const v = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;

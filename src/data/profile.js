@@ -1,7 +1,3 @@
-/* ------------------------------------------------------------------ */
-/*  CONTENT — edit everything here, the UI below reads from this data  */
-/* ------------------------------------------------------------------ */
-
 export const PROFILE = {
   name: "Gaurav Pulami",
   github: "https://github.com/Gaurav-mgr",
