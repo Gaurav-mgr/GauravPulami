@@ -8,8 +8,8 @@ export function Experience() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <h2
           aria-label="Education and Experience "
-          className=" font-display mb-8 font-medium leading-none tracking-[-0.045em] text-[color:var(--acc)]"
-          style={{ fontSize: "clamp(2.4rem, 11.4vw, 14rem)" }}
+          className=" font-display mb-10 font-medium leading-none tracking-[-0.045em] text-[color:var(--acc)]"
+          style={{ fontSize: "3.7rem" }}
         >
           Education and Experience
         </h2>
