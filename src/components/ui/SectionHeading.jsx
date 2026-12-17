@@ -23,7 +23,7 @@ export function SectionHeading({ eyebrow, title, children }) {
     <div className="mb-14 max-w-3xl">
       <p
         data-reveal
-        className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]"
+        className="mb-6 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--acc)]"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[var(--acc)]" />
         {eyebrow}

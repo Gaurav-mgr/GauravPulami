@@ -255,11 +255,8 @@ export function DesignsStage() {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 z-20 px-5 text-center" style={{ top: "var(--copy)" }}>
-          <p data-intro className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]">
-            02 / UI &amp; Designs
-          </p>
-          <h2 ref={titleRef} className="mx-auto w-fit whitespace-nowrap font-display text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
-            <Words parts={["UI & Designs"]} />
+          <h2 ref={titleRef} className="mx-auto w-fit whitespace-nowrap font-display text-4xl font-semibold text-[var(--acc)] leading-[1.1] tracking-tight sm:text-5xl">
+            <Words parts={["UI and Designs"]} />
             <span ref={endRef} aria-hidden="true" className="inline-block h-[0.1em] w-0 align-baseline" />
           </h2>
           <div data-intro>

@@ -6,7 +6,13 @@ export function Experience() {
   return (
     <section id="experience" className="scroll-mt-16 border-t-2 border-[var(--fg)] py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="05 / Experience" title="Experience & Background." />
+        <h2
+          aria-label="Education and Experience "
+          className=" font-display mb-8 font-medium leading-none tracking-[-0.045em] text-[color:var(--acc)]"
+          style={{ fontSize: "clamp(2.4rem, 11.4vw, 14rem)" }}
+        >
+          Education and Experience
+        </h2>
 
         <div data-timeline className="relative ml-5 pl-10 sm:ml-6 sm:pl-14">
           <div className="absolute left-0 top-0 h-full w-[3px] bg-[color-mix(in_srgb,var(--fg)_15%,transparent)]" />

@@ -255,13 +255,7 @@ export function ArcStage({ filter, setFilter, onOpen }) {
   return (
     <div ref={stageRef} className="sticky top-16 z-10 h-[calc(100svh-4rem)] overflow-hidden">
       <div className="pointer-events-none relative z-20 mx-auto max-w-6xl px-5 pt-6 sm:px-8">
-        <p
-          data-intro
-          className="mb-4 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[color:var(--mut)]"
-        >
-          01 / Projects
-        </p>
-        <h2 ref={titleRef} className="font-display text-5xl font-medium leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
+        <h2 ref={titleRef} className="font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl text-[var(--acc)]">
           <Words parts={[" What have I done so far?"]} />
           <span ref={endRef} aria-hidden="true" className="inline-block h-[0.1em] w-0 align-baseline" />
         </h2>
